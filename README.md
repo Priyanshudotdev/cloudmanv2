@@ -138,3 +138,9 @@ The default VPC must have at least two public subnets in the chosen region, unle
 - **“No default VPC found”** — set `AWS_SUBNET_IDS` to two public subnet IDs in different AZs, or provide existing ALB/target group ARNs.
 - **OpenCode returns invalid JSON** — the model ignored the format instruction. Set `OPENCODE_MODEL` to a model that reliably follows JSON output and retry.
 - **GitHub repo list empty** — confirm the App is installed on that account and has repository contents read access.
+
+## Live deployment
+
+- React demo: http://cmv2-cloudman-react-demo-1018452437.us-east-1.elb.amazonaws.com (HTTP 200 verified)
+- Memory game: http://cmv2-memory-game-930141155.us-east-1.elb.amazonaws.com
+
