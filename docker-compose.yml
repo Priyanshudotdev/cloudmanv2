@@ -1,0 +1,21 @@
+services:
+  cloudmanv2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    env_file:
+      - .env
+    environment:
+      # Override host path with container path
+      GITHUB_PRIVATE_KEY_PATH: /app/secrets/github-app-key.pem
+      # Docker socket is mounted; docker CLI uses it
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - ./data:/app/data
+      - ./workspaces:/app/workspaces
+      - ./github-app-key.pem:/app/secrets/github-app-key.pem:ro
+      - ${USERPROFILE}/.aws:/root/.aws:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+.env.local
+*.log
+data/
+workspaces/
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+# Private keys (never commit)
+*.pem
+
